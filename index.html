@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Réservation — Évasion Bungalow, Sarraméa</title>
+<meta name="description" content="Trois bungalows au bord de la rivière à Sarraméa, Province Sud. Envoyez votre demande de réservation en ligne.">
+<meta name="theme-color" content="#1F3A2E">
+<link rel="icon" href="images/logo.png">
+
+<!-- Aperçu lors du partage (Facebook, WhatsApp, Google…) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Évasion Bungalow">
+<meta property="og:title" content="Évasion Bungalow — Réservez votre séjour à Sarraméa">
+<meta property="og:description" content="Trois bungalows au bord de la rivière. Envoyez votre demande de réservation en ligne.">
+<meta property="og:url" content="https://evasionbungalow.github.io/reservation/">
+<meta property="og:image" content="https://evasionbungalow.github.io/reservation/images/harmonie.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -134,7 +147,7 @@
     margin-bottom:6px;
   }
   .req{color:var(--hibiscus); font-weight:600;}
-  input[type="text"], input[type="tel"], input[type="email"], input[type="date"], textarea{
+  input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="number"], textarea{
     width:100%;
     font-family:'Public Sans', sans-serif;
     font-size:15px;
@@ -209,6 +222,35 @@
     color:#7A7A70;
     line-height:1.4;
     font-weight:400;
+  }
+  .b-capacity{
+    display:block;
+    margin-top:4px;
+    font-weight:600;
+    color:var(--river-mid);
+  }
+
+  /* ---------- BON À SAVOIR ---------- */
+  .info-box{
+    margin:0 0 28px;
+    padding:18px 20px;
+    border-radius:14px;
+    background:#F6F2E7;
+    border:1px solid var(--line);
+  }
+  .info-box strong{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:15px;
+    color:var(--river-mid);
+    margin-bottom:10px;
+  }
+  .info-box ul{
+    margin:0;
+    padding-left:18px;
+    font-size:13.5px;
+    line-height:1.7;
+    color:#4A4F45;
   }
 
   .submit-row{
@@ -304,6 +346,11 @@
     font-size:14.5px;
     line-height:1.6;
   }
+  .confirmation-panel p.spam-note{
+    margin-top:12px;
+    font-size:13px;
+    color:#7A7A70;
+  }
   .confirmation-panel .new-request-btn{
     margin-top:28px;
     background:transparent;
@@ -381,7 +428,7 @@
     margin-bottom:2px;
   }
 
-  /* ---------- WHATSAPP ---------- */
+  /* ---------- CONTACT (WHATSAPP + TÉLÉPHONE) ---------- */
   .whatsapp-box{
     margin-top:28px;
     padding:18px;
@@ -399,6 +446,12 @@
     font-size:13px;
     color:#5F665F;
   }
+  .contact-actions{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+  }
   .whatsapp-link{
     display:inline-block;
     text-decoration:none;
@@ -408,6 +461,12 @@
     border-radius:10px;
     font-weight:700;
     font-size:13.5px;
+    border:1.5px solid var(--river-deep);
+  }
+  .whatsapp-link.secondary{
+    background:transparent;
+    color:var(--river-deep);
+    border-color:var(--river-mid);
   }
 
   @media (max-width:560px){
@@ -453,7 +512,7 @@
         <h1>Réservez votre séjour au bord de la rivière</h1>
         <p>Trois bungalows au cœur de Sarraméa, au bord de la rivière. Remplissez votre demande de réservation : nous vérifions les disponibilités et vous recontactons rapidement pour confirmer votre séjour.</p>
       </div>
-      <img class="hero-brand" src="images/logo.png" alt="Évasion Bungalows">
+      <img class="hero-brand" src="images/logo.png" alt="Logo Évasion Bungalow">
     </div>
   </div>
 </div>
@@ -521,7 +580,7 @@
             <div class="number-field">
               <input type="number" id="enfants" name="Enfants" min="0" max="20" value="0">
             </div>
-            <div class="field-help">Indiquez le nombre d'enfants.</div>
+            <div class="field-help">Précisez leur âge dans le commentaire (et signalez un bébé).</div>
           </div>
         </div>
       </fieldset>
@@ -533,30 +592,30 @@
           <div class="bungalow-option">
             <input type="radio" id="b-harmonie" name="Bungalow" value="Harmonie" required>
             <label for="b-harmonie">
-              <img class="bungalow-photo" src="images/harmonie.jpg" alt="Bungalow Harmonie">
+              <img class="bungalow-photo" src="images/harmonie.jpg" alt="Bungalow Harmonie" loading="lazy" decoding="async">
               <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12 L12 4 L21 12"/><path d="M5 12 V20 H19 V12"/><path d="M10 20 V14 H14 V20"/></svg>
               <span class="b-name">Harmonie</span>
-              <span class="b-tag">Le bungalow familial, au calme.</span>
+              <span class="b-tag">Le bungalow familial, au calme.<span class="b-capacity">3 personnes + 1 bébé</span></span>
             </label>
           </div>
 
           <div class="bungalow-option">
             <input type="radio" id="b-antan" name="Bungalow" value="D'Antan Spa" required>
             <label for="b-antan">
-              <img class="bungalow-photo" src="images/d-antan-spa.jpg" alt="Bungalow D'Antan Spa">
+              <img class="bungalow-photo" src="images/d-antan-spa.jpg" alt="Bungalow D'Antan Spa" loading="lazy" decoding="async">
               <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8 v4 l3 3"/></svg>
               <span class="b-name">D'Antan Spa</span>
-              <span class="b-tag">Charme d'autrefois, avec spa.</span>
+              <span class="b-tag">Charme d'autrefois, avec spa.<span class="b-capacity">4 personnes</span></span>
             </label>
           </div>
 
           <div class="bungalow-option">
             <input type="radio" id="b-tropical" name="Bungalow" value="Tropical Spa" required>
             <label for="b-tropical">
-              <img class="bungalow-photo" src="images/tropical-spa.jpg" alt="Bungalow Tropical Spa">
+              <img class="bungalow-photo" src="images/tropical-spa.jpg" alt="Bungalow Tropical Spa" loading="lazy" decoding="async">
               <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 C8 6 8 11 12 14 C16 11 16 6 12 3 Z"/><path d="M12 14 V21"/></svg>
               <span class="b-name">Tropical Spa</span>
-              <span class="b-tag">Ambiance végétale, avec spa.</span>
+              <span class="b-tag">Ambiance végétale, avec spa.<span class="b-capacity">2 adultes + 2 enfants</span></span>
             </label>
           </div>
 
@@ -569,6 +628,16 @@
         <textarea id="commentaire" name="Commentaire" placeholder="Facultatif — dites-nous en plus si besoin"></textarea>
       </fieldset>
 
+      <div class="info-box">
+        <strong>Bon à savoir</strong>
+        <ul>
+          <li>Arrivée en autonomie dès 14 h, départ avant 11 h.</li>
+          <li>Parking gratuit et surveillé.</li>
+          <li>Animaux acceptés.</li>
+          <li>Petit-déjeuner continental sur commande : 1 500 F (adulte), 1 000 F (enfant).</li>
+        </ul>
+      </div>
+
       <div class="submit-row">
         <button type="submit" class="submit" id="submit-btn">Envoyer ma demande</button>
         <p class="fine-print">Aucun paiement n'est demandé à cette étape. Nous vous recontactons pour confirmer.</p>
@@ -578,8 +647,11 @@
 
       <div class="whatsapp-box">
         <strong>Une question avant de réserver ?</strong>
-        <p>Contactez-nous directement sur WhatsApp.</p>
-        <a class="whatsapp-link" href="https://wa.me/687913991" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <p>Contactez-nous directement par WhatsApp ou par téléphone.</p>
+        <div class="contact-actions">
+          <a class="whatsapp-link" href="https://wa.me/687964824?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20bungalows%20%C3%A0%20Sarram%C3%A9a." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+          <a class="whatsapp-link secondary" href="tel:+687964824">Appeler le 96 48 24</a>
+        </div>
       </div>
     </form>
 
@@ -589,6 +661,7 @@
       </div>
       <h2>Votre demande a bien été envoyée !</h2>
       <p>Merci pour votre demande. Nous vérifions les disponibilités et revenons vers vous rapidement par email ou téléphone.</p>
+      <p class="spam-note">Si vous ne voyez pas notre réponse, pensez à vérifier vos courriers indésirables (spams).</p>
       <button type="button" class="new-request-btn" id="new-request-btn">Faire une nouvelle demande</button>
     </div>
   </div>
@@ -608,8 +681,16 @@
   const dateArrivee = document.getElementById('date-arrivee');
   const dateDepart = document.getElementById('date-depart');
 
+  // Date du jour à l'heure locale (évite le décalage avec l'heure UTC)
+  function todayLocalISO(){
+    const d = new Date();
+    return d.getFullYear() + '-' +
+           String(d.getMonth() + 1).padStart(2, '0') + '-' +
+           String(d.getDate()).padStart(2, '0');
+  }
+
   function resetDateLimits(){
-    const todayISO = new Date().toISOString().split('T')[0];
+    const todayISO = todayLocalISO();
     dateArrivee.min = todayISO;
     dateDepart.min = todayISO;
   }
@@ -654,7 +735,7 @@
       }
     } catch(err){
       statusEl.className = 'error';
-      statusEl.textContent = "Une erreur est survenue lors de l'envoi. Vous pouvez réessayer, ou nous contacter directement par téléphone.";
+      statusEl.textContent = "Une erreur est survenue lors de l'envoi. Vous pouvez réessayer, ou nous contacter directement par téléphone au 96 48 24.";
     } finally {
       btn.disabled = false;
       btn.textContent = 'Envoyer ma demande';
